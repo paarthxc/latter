@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas Vatsalya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:linear-gradient(#fde2ea,#f8cdda);
+  min-height:100vh;
+  font-family:'Playfair Display',serif;
+  overflow-x:hidden;
+}
+
+/* PHASE 1 */
+#phase1{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.gift-box{
+  width:160px;
+  height:160px;
+  background:#c62828;
+  border-radius:14px;
+  cursor:pointer;
+  box-shadow:0 25px 40px rgba(0,0,0,0.3);
+  animation:floatGift 2.5s ease-in-out infinite;
+  position:relative;
+}
+
+.gift-box::before,.gift-box::after{
+  content:'';
+  position:absolute;
+  background:linear-gradient(gold,#ffd54f);
+}
+
+.gift-box::before{
+  width:28px;height:100%;
+  left:50%;transform:translateX(-50%);
+}
+
+.gift-box::after{
+  width:100%;height:28px;
+  top:50%;transform:translateY(-50%);
+}
+
+@keyframes floatGift{
+  50%{transform:translateY(-18px);}
+}
+
+.start-text{
+  margin-top:30px;
+  font-size:20px;
+  color:#8d0000;
+}
+
+/* PHASE 2 */
+#phase2{
+  display:none;
+  min-height:100vh;
+  padding:80px 15px;
+}
+
+.snow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+.snowflake{
+  position:absolute;
+  top:-10px;
+  color:white;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+.envelope{
+  max-width:750px;
+  margin:auto;
+  background:#d7ccc8;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 18px 35px rgba(0,0,0,0.35);
+  position:relative;
+  z-index:2;
+}
+
+.seal{
+  width:70px;
+  height:70px;
+  background:radial-gradient(circle,#b71c1c,#7f0000);
+  border-radius:50%;
+  position:absolute;
+  top:-35px;
+  left:50%;
+  transform:translateX(-50%);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:22px;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  50%{transform:translateX(-50%) scale(1.1);}
+}
+
+.seal.break{
+  animation:breakSeal .8s forwards;
+}
+
+@keyframes breakSeal{
+  to{transform:translateX(-50%) scale(0);opacity:0;}
+}
+
+.letter{
+  display:none;
+  background:#fff8dc;
+  padding:45px;
+  border-radius:12px;
+  font-family:'Dancing Script',cursive;
+  font-size:22px;
+  animation:openLetter 1.5s ease forwards;
+}
+
+@keyframes openLetter{
+  from{opacity:0;transform:scaleY(0);}
+  to{opacity:1;transform:scaleY(1);}
+}
+
+.letter h1{
+  text-align:center;
+  color:#8d0000;
+  margin-bottom:20px;
+}
+
+.signature{
+  margin-top:30px;
+  text-align:right;
+  font-style:italic;
+}
+
+/* Memories Button */
+.photo-btn{
+  display:block;
+  margin:40px auto 0;
+  padding:14px 34px;
+  background:#b71c1c;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* MEMORY OVERLAY */
+#memoryOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  animation:fadeIn .8s ease forwards;
+}
+
+#memoryOverlay img{
+  max-width:85%;
+  max-height:85%;
+  border-radius:20px;
+  animation:zoomIn 1.2s ease forwards;
+  box-shadow:0 20px 50px rgba(255,255,255,0.25);
+}
+
+.closeMemory{
+  position:absolute;
+  top:25px;
+  right:30px;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes zoomIn{
+  from{transform:scale(.6);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/12/14/audio_1f8b3f9f4a.mp3">
+</audio>
+
+<!-- PHASE 1 -->
+<div id="phase1">
+  <div class="gift-box" onclick="startWish()"></div>
+  <div class="start-text">Tap the Christmas Gift 🎁</div>
+</div>
+
+<!-- PHASE 2 -->
+<div id="phase2">
+  <div class="snow" id="snow"></div>
+
+  <div class="envelope">
+    <div class="seal" onclick="openLetter()">❤</div>
+    <div class="letter">
+      <h1>Merry Christmas Vatsalya 🎄</h1>
+      My dearest Vatsalya,<br><br>
+      This letter carries my heart wrapped in warmth and love.
+      You are my miracle, my calm, my forever.
+      <br><br>
+      May every smile find you and every dream come true. ❤️
+      <div class="signature">
+        Forever yours,<br><strong>Parth</strong>
+      </div>
+    </div>
+  </div>
+
+  <button class="photo-btn" onclick="openMemory()">💞 Our Memories</button>
+</div>
+
+<!-- MEMORY OVERLAY -->
+<div id="memoryOverlay">
+  <div class="closeMemory" onclick="closeMemory()">✕</div>
+  <img src="parh.jpg" alt="Our Memory">
+</div>
+
+<script>
+function startWish(){
+  phase1.style.display='none';
+  phase2.style.display='block';
+  bgMusic.play();
+}
+
+function openLetter(){
+  document.querySelector('.seal').classList.add('break');
+  setTimeout(()=>document.querySelector('.letter').style.display='block',500);
+}
+
+function openMemory(){
+  document.getElementById('memoryOverlay').style.display='flex';
+}
+
+function closeMemory(){
+  document.getElementById('memoryOverlay').style.display='none';
+}
+
+/* Snow */
+const snow=document.getElementById('snow');
+for(let i=0;i<40;i++){
+  const flake=document.createElement('div');
+  flake.className='snowflake';
+  flake.innerHTML='❄';
+  flake.style.left=Math.random()*100+'vw';
+  flake.style.fontSize=10+Math.random()*12+'px';
+  flake.style.animationDuration=5+Math.random()*5+'s';
+  snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
